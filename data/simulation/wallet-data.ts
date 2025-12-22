@@ -1,5 +1,11 @@
 // Simulation data for Wallet and Policy management
-import type { Wallet, Policy, ActivityItem, SpendCap, PolicyAddress } from "@/lib/types"
+import type {
+  Wallet,
+  Policy,
+  ActivityItem,
+  SpendCap,
+  PolicyAddress,
+} from "@/lib/types";
 
 export const walletsSimulation: Wallet[] = [
   {
@@ -17,26 +23,34 @@ export const walletsSimulation: Wallet[] = [
     name: "Cold Storage",
     isActive: false,
   },
-]
+];
 
 export const defaultSpendCaps: SpendCap[] = [
   { token: "USDT", symbol: "USDT", limit: 100, used: 10, remaining: 90 },
   { token: "BNB", symbol: "BNB", limit: 5, used: 0.5, remaining: 4.5 },
   { token: "BUSD", symbol: "BUSD", limit: 200, used: 0, remaining: 200 },
   { token: "ETH", symbol: "ETH", limit: 1, used: 0, remaining: 1 },
-]
+];
 
 export const allowListSimulation: PolicyAddress[] = [
-  { address: "0xPancakeSwap...Router", label: "PancakeSwap Router", type: "allow" },
+  {
+    address: "0xPancakeSwap...Router",
+    label: "PancakeSwap Router",
+    type: "allow",
+  },
   { address: "0xBinance...HotWallet", label: "Binance Deposit", type: "allow" },
   { address: "0xMyFriend...Wallet", label: "Friend - Alice", type: "allow" },
-]
+];
 
 export const denyListSimulation: PolicyAddress[] = [
   { address: "0xKnownScam...Address", label: "Known Scam", type: "deny" },
   { address: "0xHacker...666", label: "Flagged Address", type: "deny" },
-  { address: "0xPhishing...Contract", label: "Phishing Contract", type: "deny" },
-]
+  {
+    address: "0xPhishing...Contract",
+    label: "Phishing Contract",
+    type: "deny",
+  },
+];
 
 export const defaultPolicySimulation: Policy = {
   id: "default-policy",
@@ -44,7 +58,7 @@ export const defaultPolicySimulation: Policy = {
   spendCaps: defaultSpendCaps,
   allowList: allowListSimulation,
   denyList: denyListSimulation,
-}
+};
 
 export const activityLogSimulation: ActivityItem[] = [
   {
@@ -74,7 +88,8 @@ export const activityLogSimulation: ActivityItem[] = [
     title: "Transaction Executed",
     description: "Successfully transferred 10 USDT",
     timestamp: new Date(Date.now() - 35 * 60 * 1000),
-    txHash: "0x1234567890abcdef1234567890abcdef1234567890abcdef1234567890abcdef",
+    txHash:
+      "0x1234567890abcdef1234567890abcdef1234567890abcdef1234567890abcdef",
     status: "success",
   },
   {
@@ -83,7 +98,8 @@ export const activityLogSimulation: ActivityItem[] = [
     title: "Swap Executed",
     description: "Swapped 0.1 BNB for 30 USDT",
     timestamp: new Date(Date.now() - 60 * 60 * 1000),
-    txHash: "0xabcdef1234567890abcdef1234567890abcdef1234567890abcdef1234567890",
+    txHash:
+      "0xabcdef1234567890abcdef1234567890abcdef1234567890abcdef1234567890",
     status: "success",
   },
-]
+];

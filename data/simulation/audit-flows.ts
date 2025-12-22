@@ -1,5 +1,5 @@
 // Simulation data for Audit flows
-import type { AuditResponse } from "@/lib/types"
+import type { AuditResponse } from "@/lib/types";
 
 export const safeContractAuditSimulation: AuditResponse = {
   riskLevel: "low",
@@ -19,12 +19,14 @@ export const safeContractAuditSimulation: AuditResponse = {
     {
       severity: "info",
       title: "Standard Implementation",
-      description: "Contract follows OpenZeppelin ERC-20 standards which is a good security practice.",
+      description:
+        "Contract follows OpenZeppelin ERC-20 standards which is a good security practice.",
     },
     {
       severity: "info",
       title: "Events Properly Emitted",
-      description: "All state-changing functions emit appropriate events for off-chain tracking.",
+      description:
+        "All state-changing functions emit appropriate events for off-chain tracking.",
     },
   ],
   contractCode: `// SPDX-License-Identifier: MIT
@@ -57,7 +59,7 @@ contract SafeToken is ERC20, Ownable {
         super._beforeTokenTransfer(from, to, amount);
     }
 }`,
-}
+};
 
 export const riskyContractAuditSimulation: AuditResponse = {
   riskLevel: "critical",
@@ -83,7 +85,8 @@ export const riskyContractAuditSimulation: AuditResponse = {
     {
       severity: "warning",
       title: "Missing Input Validation",
-      description: "The deposit function doesn't validate the amount parameter, allowing zero-value deposits.",
+      description:
+        "The deposit function doesn't validate the amount parameter, allowing zero-value deposits.",
       lineNumber: 15,
     },
     {
@@ -98,7 +101,8 @@ export const riskyContractAuditSimulation: AuditResponse = {
     {
       severity: "info",
       title: "No Event Emissions",
-      description: "Critical state changes don't emit events, making off-chain tracking difficult.",
+      description:
+        "Critical state changes don't emit events, making off-chain tracking difficult.",
     },
   ],
   contractCode: `// SPDX-License-Identifier: MIT
@@ -132,7 +136,7 @@ contract RiskyVault {
         selfdestruct(payable(owner));
     }
 }`,
-}
+};
 
 export const mediumRiskAuditSimulation: AuditResponse = {
   riskLevel: "medium",
@@ -143,29 +147,33 @@ export const mediumRiskAuditSimulation: AuditResponse = {
     {
       severity: "warning",
       title: "Missing Zero-Address Check",
-      description: "Transfer function doesn't validate recipient address, allowing tokens to be burned accidentally.",
+      description:
+        "Transfer function doesn't validate recipient address, allowing tokens to be burned accidentally.",
       lineNumber: 34,
     },
     {
       severity: "warning",
       title: "Unlimited Token Minting",
-      description: "Owner can mint unlimited tokens without any cap, which could lead to inflation.",
+      description:
+        "Owner can mint unlimited tokens without any cap, which could lead to inflation.",
       lineNumber: 48,
     },
     {
       severity: "warning",
       title: "No Transfer Cooldown",
-      description: "Large transfers could be used for flash loan attacks on connected DeFi protocols.",
+      description:
+        "Large transfers could be used for flash loan attacks on connected DeFi protocols.",
     },
   ],
   infoNotes: [
     {
       severity: "info",
       title: "Consider Adding Rate Limiting",
-      description: "For enhanced security, consider implementing transfer rate limits.",
+      description:
+        "For enhanced security, consider implementing transfer rate limits.",
     },
   ],
-}
+};
 
 export const auditThinkingSteps = [
   "Analyzing contract bytecode...",
@@ -173,4 +181,4 @@ export const auditThinkingSteps = [
   "Checking for known vulnerabilities...",
   "Analyzing access controls...",
   "Generating audit report...",
-]
+];

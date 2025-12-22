@@ -1,16 +1,20 @@
-"use client"
+"use client";
 
-import { X, Send, ArrowRightLeft, Rocket, Phone } from "lucide-react"
-import { Button } from "@/components/ui/button"
+import { X, Send, ArrowRightLeft, Rocket, Phone } from "lucide-react";
+import { Button } from "@/components/ui/button";
 
 interface TemplateMenuProps {
-  isOpen: boolean
-  onClose: () => void
-  onSelectTemplate: (template: string) => void
+  isOpen: boolean;
+  onClose: () => void;
+  onSelectTemplate: (template: string) => void;
 }
 
-export function TemplateMenu({ isOpen, onClose, onSelectTemplate }: TemplateMenuProps) {
-  if (!isOpen) return null
+export function TemplateMenu({
+  isOpen,
+  onClose,
+  onSelectTemplate,
+}: TemplateMenuProps) {
+  if (!isOpen) return null;
 
   const templates = [
     {
@@ -41,14 +45,19 @@ export function TemplateMenu({ isOpen, onClose, onSelectTemplate }: TemplateMenu
       template: "Call [function] on contract [address]",
       color: "bg-amber-100 text-amber-600",
     },
-  ]
+  ];
 
   return (
     <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
       <div className="bg-white rounded-2xl p-6 max-w-sm w-full">
         <div className="flex items-center justify-between mb-4">
           <h3 className="font-semibold text-gray-900">Insert Template</h3>
-          <Button variant="ghost" size="icon" className="h-8 w-8" onClick={onClose}>
+          <Button
+            variant="ghost"
+            size="icon"
+            className="h-8 w-8"
+            onClick={onClose}
+          >
             <X className="h-4 w-4" />
           </Button>
         </div>
@@ -58,12 +67,14 @@ export function TemplateMenu({ isOpen, onClose, onSelectTemplate }: TemplateMenu
             <button
               key={t.id}
               onClick={() => {
-                onSelectTemplate(t.template)
-                onClose()
+                onSelectTemplate(t.template);
+                onClose();
               }}
               className="w-full flex items-center gap-4 p-4 bg-gray-50 hover:bg-gray-100 rounded-xl transition-colors text-left"
             >
-              <div className={`w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0 ${t.color}`}>
+              <div
+                className={`w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0 ${t.color}`}
+              >
                 <t.icon className="h-5 w-5" />
               </div>
               <div>
@@ -75,5 +86,5 @@ export function TemplateMenu({ isOpen, onClose, onSelectTemplate }: TemplateMenu
         </div>
       </div>
     </div>
-  )
+  );
 }
