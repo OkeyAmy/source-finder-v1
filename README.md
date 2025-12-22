@@ -14,9 +14,9 @@ A Next.js prototype integrating ChainGPT streaming responses with a q402-style p
 - [Features](#features)
 - [Architecture](#architecture)
 - [Getting Started](#getting-started)
-	- [Prerequisites](#prerequisites)
-	- [Environment Variables](#environment-variables)
-	- [Run Locally](#run-locally)
+  - [Prerequisites](#prerequisites)
+  - [Environment Variables](#environment-variables)
+  - [Run Locally](#run-locally)
 - [Key Routes / Files](#key-routes--files)
 - [q402 middleware behavior](#q402-middleware-behavior)
 - [Security & Hardening](#security--hardening)
@@ -58,9 +58,9 @@ Create a `.env.local` (or export env vars) with the values below. All `Q402_*` v
 - `Q402_VERIFYING_CONTRACT` — verifying contract address (string).
 - `SPONSOR_PRIVATE_KEY` — sponsor private key (32-byte hex). MUST be `0x` + 64 hex chars. Example:
 
-	```bash
-	export SPONSOR_PRIVATE_KEY=0x0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
-	```
+  ```bash
+  export SPONSOR_PRIVATE_KEY=0x0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
+  ```
 
 Do not commit secrets to the repo.
 

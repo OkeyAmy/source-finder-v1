@@ -1,70 +1,92 @@
-"use client"
+"use client";
 
-import { useEffect, useState } from "react"
-import { X, Wallet, Shield, Clock, ChevronRight, ExternalLink, Check, AlertTriangle } from "lucide-react"
-import { Button } from "@/components/ui/button"
-import { cn } from "@/lib/utils"
-import type { Network, Wallet as WalletType, Policy, ActivityItem } from "@/lib/types"
-import { walletsSimulation, defaultPolicySimulation, activityLogSimulation } from "@/data/simulation/wallet-data"
-import { useActiveAccount } from "thirdweb/react"
+import { useEffect, useState } from "react";
+import {
+  X,
+  Wallet,
+  Shield,
+  Clock,
+  ChevronRight,
+  ExternalLink,
+  Check,
+  AlertTriangle,
+} from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
+import type {
+  Network,
+  Wallet as WalletType,
+  Policy,
+  ActivityItem,
+} from "@/lib/types";
+import {
+  walletsSimulation,
+  defaultPolicySimulation,
+  activityLogSimulation,
+} from "@/data/simulation/wallet-data";
+import { useActiveAccount } from "thirdweb/react";
 
 interface SlidePanelProps {
-  isOpen: boolean
-  onClose: () => void
-  network: Network
-  onNetworkChange: (network: Network) => void
-  onScrollToActivity?: (activityId: string) => void
+  isOpen: boolean;
+  onClose: () => void;
+  network: Network;
+  onNetworkChange: (network: Network) => void;
+  onScrollToActivity?: (activityId: string) => void;
 }
 
-type PanelTab = "wallet" | "policies" | "activity"
+type PanelTab = "wallet" | "policies" | "activity";
 
-export function SlidePanel({ isOpen, onClose, network, onNetworkChange, onScrollToActivity }: SlidePanelProps) {
-  const [activeTab, setActiveTab] = useState<PanelTab>("wallet")
-  const [wallets, setWallets] = useState<any[]>(walletsSimulation)
+export function SlidePanel({
+  isOpen,
+  onClose,
+  network,
+  onNetworkChange,
+  onScrollToActivity,
+}: SlidePanelProps) {
+  const [activeTab, setActiveTab] = useState<PanelTab>("wallet");
+  const [wallets, setWallets] = useState<any[]>(walletsSimulation);
 
-  const [policy] = useState<Policy>(defaultPolicySimulation)
-  const [activities] = useState<ActivityItem[]>(activityLogSimulation)
-  const [showNetworkConfirm, setShowNetworkConfirm] = useState(false)
-  const [pendingNetwork, setPendingNetwork] = useState<Network | null>(null)
+  const [policy] = useState<Policy>(defaultPolicySimulation);
+  const [activities] = useState<ActivityItem[]>(activityLogSimulation);
+  const [showNetworkConfirm, setShowNetworkConfirm] = useState(false);
+  const [pendingNetwork, setPendingNetwork] = useState<Network | null>(null);
 
   const activeWallet = useActiveAccount();
 
   useEffect(() => {
-    activeWallet 
-      ? setWallets(prev => ([...prev, activeWallet]))
-      : null
-  }, [])
+    activeWallet ? setWallets((prev) => [...prev, activeWallet]) : null;
+  }, []);
 
   const handleNetworkSwitch = (newNetwork: Network) => {
     if (newNetwork === "bsc" && network === "bscTestnet") {
-      setPendingNetwork(newNetwork)
-      setShowNetworkConfirm(true)
+      setPendingNetwork(newNetwork);
+      setShowNetworkConfirm(true);
     } else {
-      onNetworkChange(newNetwork)
+      onNetworkChange(newNetwork);
     }
-  }
+  };
 
   const confirmNetworkSwitch = () => {
     if (pendingNetwork) {
-      onNetworkChange(pendingNetwork)
+      onNetworkChange(pendingNetwork);
     }
-    setShowNetworkConfirm(false)
-    setPendingNetwork(null)
-  }
+    setShowNetworkConfirm(false);
+    setPendingNetwork(null);
+  };
 
   const formatTimeAgo = (date: Date) => {
-    const seconds = Math.floor((new Date().getTime() - date.getTime()) / 1000)
-    if (seconds < 60) return "Just now"
-    const minutes = Math.floor(seconds / 60)
-    if (minutes < 60) return `${minutes}m ago`
-    const hours = Math.floor(minutes / 60)
-    if (hours < 24) return `${hours}h ago`
-    return `${Math.floor(hours / 24)}d ago`
-  }
+    const seconds = Math.floor((new Date().getTime() - date.getTime()) / 1000);
+    if (seconds < 60) return "Just now";
+    const minutes = Math.floor(seconds / 60);
+    if (minutes < 60) return `${minutes}m ago`;
+    const hours = Math.floor(minutes / 60);
+    if (hours < 24) return `${hours}h ago`;
+    return `${Math.floor(hours / 24)}d ago`;
+  };
 
   const truncateAddress = (address: string) => {
-    return `${address.slice(0, 6)}...${address.slice(-4)}`
-  }
+    return `${address.slice(0, 6)}...${address.slice(-4)}`;
+  };
 
   return (
     <>
@@ -87,7 +109,12 @@ export function SlidePanel({ isOpen, onClose, network, onNetworkChange, onScroll
         {/* Header */}
         <div className="flex items-center justify-between p-4 border-b">
           <h2 className="font-semibold text-gray-900">Settings</h2>
-          <Button variant="ghost" size="icon" className="h-8 w-8" onClick={onClose}>
+          <Button
+            variant="ghost"
+            size="icon"
+            className="h-8 w-8"
+            onClick={onClose}
+          >
             <X className="h-4 w-4" />
           </Button>
         </div>
@@ -103,7 +130,9 @@ export function SlidePanel({ isOpen, onClose, network, onNetworkChange, onScroll
               key={tab.id}
               className={cn(
                 "flex-1 flex items-center justify-center gap-1.5 py-3 text-sm font-medium transition-colors",
-                activeTab === tab.id ? "text-gray-900 border-b-2 border-gray-900" : "text-gray-500 hover:text-gray-700",
+                activeTab === tab.id
+                  ? "text-gray-900 border-b-2 border-gray-900"
+                  : "text-gray-500 hover:text-gray-700",
               )}
               onClick={() => setActiveTab(tab.id)}
             >
@@ -120,21 +149,31 @@ export function SlidePanel({ isOpen, onClose, network, onNetworkChange, onScroll
             <div className="space-y-6">
               {/* Active Wallet */}
               <div>
-                <h3 className="text-xs font-medium text-gray-500 uppercase mb-3">Active Wallet</h3>
+                <h3 className="text-xs font-medium text-gray-500 uppercase mb-3">
+                  Active Wallet
+                </h3>
                 {activeWallet && (
                   <div className="bg-gray-50 rounded-xl p-4">
                     <div className="flex items-center justify-between mb-2">
-                      <span className="font-medium text-gray-900">{"Main Wallet"}</span>
-                      <span className="text-xs bg-green-100 text-green-700 px-2 py-0.5 rounded-full">Connected</span>
+                      <span className="font-medium text-gray-900">
+                        {"Main Wallet"}
+                      </span>
+                      <span className="text-xs bg-green-100 text-green-700 px-2 py-0.5 rounded-full">
+                        Connected
+                      </span>
                     </div>
-                    <p className="text-sm text-gray-500 font-mono">{truncateAddress(activeWallet.address)}</p>
+                    <p className="text-sm text-gray-500 font-mono">
+                      {truncateAddress(activeWallet.address)}
+                    </p>
                   </div>
                 )}
               </div>
 
               {/* Switch Wallet */}
               <div>
-                <h3 className="text-xs font-medium text-gray-500 uppercase mb-3">Switch Wallet</h3>
+                <h3 className="text-xs font-medium text-gray-500 uppercase mb-3">
+                  Switch Wallet
+                </h3>
                 <div className="space-y-2">
                   {wallets
                     .filter((w) => !w.isActive)
@@ -144,8 +183,12 @@ export function SlidePanel({ isOpen, onClose, network, onNetworkChange, onScroll
                         className="w-full flex items-center justify-between p-3 bg-gray-50 hover:bg-gray-100 rounded-xl transition-colors"
                       >
                         <div className="text-left">
-                          <p className="font-medium text-gray-900">{wallet.name}</p>
-                          <p className="text-xs text-gray-500 font-mono">{truncateAddress(wallet.address)}</p>
+                          <p className="font-medium text-gray-900">
+                            {wallet.name}
+                          </p>
+                          <p className="text-xs text-gray-500 font-mono">
+                            {truncateAddress(wallet.address)}
+                          </p>
                         </div>
                         <ChevronRight className="h-4 w-4 text-gray-400" />
                       </button>
@@ -155,7 +198,9 @@ export function SlidePanel({ isOpen, onClose, network, onNetworkChange, onScroll
 
               {/* Network Selector */}
               <div>
-                <h3 className="text-xs font-medium text-gray-500 uppercase mb-3">Network</h3>
+                <h3 className="text-xs font-medium text-gray-500 uppercase mb-3">
+                  Network
+                </h3>
                 <div className="space-y-2">
                   <button
                     onClick={() => handleNetworkSwitch("bscTestnet")}
@@ -168,11 +213,17 @@ export function SlidePanel({ isOpen, onClose, network, onNetworkChange, onScroll
                   >
                     <div className="flex items-center gap-3">
                       <div className="w-8 h-8 bg-amber-400 rounded-full flex items-center justify-center">
-                        <span className="text-white font-bold text-xs">BNB</span>
+                        <span className="text-white font-bold text-xs">
+                          BNB
+                        </span>
                       </div>
-                      <span className="font-medium text-gray-900">BNB Testnet</span>
+                      <span className="font-medium text-gray-900">
+                        BNB Testnet
+                      </span>
                     </div>
-                    {network === "bscTestnet" && <Check className="h-4 w-4 text-amber-600" />}
+                    {network === "bscTestnet" && (
+                      <Check className="h-4 w-4 text-amber-600" />
+                    )}
                   </button>
 
                   <button
@@ -186,11 +237,17 @@ export function SlidePanel({ isOpen, onClose, network, onNetworkChange, onScroll
                   >
                     <div className="flex items-center gap-3">
                       <div className="w-8 h-8 bg-amber-500 rounded-full flex items-center justify-center">
-                        <span className="text-white font-bold text-xs">BNB</span>
+                        <span className="text-white font-bold text-xs">
+                          BNB
+                        </span>
                       </div>
-                      <span className="font-medium text-gray-900">BNB Mainnet</span>
+                      <span className="font-medium text-gray-900">
+                        BNB Mainnet
+                      </span>
                     </div>
-                    {network === "bsc" && <Check className="h-4 w-4 text-amber-600" />}
+                    {network === "bsc" && (
+                      <Check className="h-4 w-4 text-amber-600" />
+                    )}
                   </button>
                 </div>
               </div>
@@ -202,12 +259,16 @@ export function SlidePanel({ isOpen, onClose, network, onNetworkChange, onScroll
             <div className="space-y-6">
               {/* Spend Caps */}
               <div>
-                <h3 className="text-xs font-medium text-gray-500 uppercase mb-3">Spend Caps</h3>
+                <h3 className="text-xs font-medium text-gray-500 uppercase mb-3">
+                  Spend Caps
+                </h3>
                 <div className="space-y-3">
                   {policy.spendCaps.map((cap) => (
                     <div key={cap.token} className="bg-gray-50 rounded-xl p-4">
                       <div className="flex items-center justify-between mb-2">
-                        <span className="font-medium text-gray-900">{cap.symbol}</span>
+                        <span className="font-medium text-gray-900">
+                          {cap.symbol}
+                        </span>
                         <span className="text-sm text-gray-500">
                           {cap.used} / {cap.limit}
                         </span>
@@ -218,7 +279,9 @@ export function SlidePanel({ isOpen, onClose, network, onNetworkChange, onScroll
                           style={{ width: `${(cap.used / cap.limit) * 100}%` }}
                         />
                       </div>
-                      <p className="text-xs text-gray-500 mt-1">{cap.remaining} remaining</p>
+                      <p className="text-xs text-gray-500 mt-1">
+                        {cap.remaining} remaining
+                      </p>
                     </div>
                   ))}
                 </div>
@@ -226,14 +289,23 @@ export function SlidePanel({ isOpen, onClose, network, onNetworkChange, onScroll
 
               {/* Allow List */}
               <div>
-                <h3 className="text-xs font-medium text-gray-500 uppercase mb-3">Allow List</h3>
+                <h3 className="text-xs font-medium text-gray-500 uppercase mb-3">
+                  Allow List
+                </h3>
                 <div className="space-y-2">
                   {policy.allowList.map((item) => (
-                    <div key={item.address} className="flex items-center gap-3 p-3 bg-green-50 rounded-xl">
+                    <div
+                      key={item.address}
+                      className="flex items-center gap-3 p-3 bg-green-50 rounded-xl"
+                    >
                       <div className="w-2 h-2 bg-green-500 rounded-full" />
                       <div className="flex-1 min-w-0">
-                        <p className="text-sm font-medium text-gray-900 truncate">{item.label}</p>
-                        <p className="text-xs text-gray-500 font-mono truncate">{item.address}</p>
+                        <p className="text-sm font-medium text-gray-900 truncate">
+                          {item.label}
+                        </p>
+                        <p className="text-xs text-gray-500 font-mono truncate">
+                          {item.address}
+                        </p>
                       </div>
                     </div>
                   ))}
@@ -242,14 +314,23 @@ export function SlidePanel({ isOpen, onClose, network, onNetworkChange, onScroll
 
               {/* Deny List */}
               <div>
-                <h3 className="text-xs font-medium text-gray-500 uppercase mb-3">Deny List</h3>
+                <h3 className="text-xs font-medium text-gray-500 uppercase mb-3">
+                  Deny List
+                </h3>
                 <div className="space-y-2">
                   {policy.denyList.map((item) => (
-                    <div key={item.address} className="flex items-center gap-3 p-3 bg-red-50 rounded-xl">
+                    <div
+                      key={item.address}
+                      className="flex items-center gap-3 p-3 bg-red-50 rounded-xl"
+                    >
                       <div className="w-2 h-2 bg-red-500 rounded-full" />
                       <div className="flex-1 min-w-0">
-                        <p className="text-sm font-medium text-gray-900 truncate">{item.label}</p>
-                        <p className="text-xs text-gray-500 font-mono truncate">{item.address}</p>
+                        <p className="text-sm font-medium text-gray-900 truncate">
+                          {item.label}
+                        </p>
+                        <p className="text-xs text-gray-500 font-mono truncate">
+                          {item.address}
+                        </p>
                       </div>
                     </div>
                   ))}
@@ -259,7 +340,10 @@ export function SlidePanel({ isOpen, onClose, network, onNetworkChange, onScroll
               {/* Policy Name */}
               <div className="pt-4 border-t">
                 <p className="text-sm text-gray-500">
-                  Active Policy: <span className="font-medium text-gray-900">{policy.name}</span>
+                  Active Policy:{" "}
+                  <span className="font-medium text-gray-900">
+                    {policy.name}
+                  </span>
                 </p>
               </div>
             </div>
@@ -275,10 +359,16 @@ export function SlidePanel({ isOpen, onClose, network, onNetworkChange, onScroll
                   onClick={() => onScrollToActivity?.(activity.id)}
                 >
                   <div className="flex items-start justify-between mb-1">
-                    <span className="font-medium text-gray-900 text-sm">{activity.title}</span>
-                    <span className="text-xs text-gray-400">{formatTimeAgo(activity.timestamp)}</span>
+                    <span className="font-medium text-gray-900 text-sm">
+                      {activity.title}
+                    </span>
+                    <span className="text-xs text-gray-400">
+                      {formatTimeAgo(activity.timestamp)}
+                    </span>
                   </div>
-                  <p className="text-xs text-gray-500">{activity.description}</p>
+                  <p className="text-xs text-gray-500">
+                    {activity.description}
+                  </p>
                   {activity.txHash && (
                     <div className="flex items-center gap-1 mt-2">
                       <span
@@ -311,24 +401,30 @@ export function SlidePanel({ isOpen, onClose, network, onNetworkChange, onScroll
               <div className="w-10 h-10 bg-amber-100 rounded-full flex items-center justify-center">
                 <AlertTriangle className="h-5 w-5 text-amber-600" />
               </div>
-              <h3 className="font-semibold text-gray-900">Switch to Mainnet?</h3>
+              <h3 className="font-semibold text-gray-900">
+                Switch to Mainnet?
+              </h3>
             </div>
             <p className="text-sm text-gray-600 mb-6">
-              You are about to switch to BNB Mainnet. Real funds will be used for transactions. Make sure you understand
-              the risks before proceeding.
+              You are about to switch to BNB Mainnet. Real funds will be used
+              for transactions. Make sure you understand the risks before
+              proceeding.
             </p>
             <div className="flex gap-3">
               <Button
                 variant="outline"
                 className="flex-1 bg-transparent"
                 onClick={() => {
-                  setShowNetworkConfirm(false)
-                  setPendingNetwork(null)
+                  setShowNetworkConfirm(false);
+                  setPendingNetwork(null);
                 }}
               >
                 Cancel
               </Button>
-              <Button className="flex-1 bg-amber-500 hover:bg-amber-600 text-white" onClick={confirmNetworkSwitch}>
+              <Button
+                className="flex-1 bg-amber-500 hover:bg-amber-600 text-white"
+                onClick={confirmNetworkSwitch}
+              >
                 Switch to Mainnet
               </Button>
             </div>
@@ -336,5 +432,5 @@ export function SlidePanel({ isOpen, onClose, network, onNetworkChange, onScroll
         </div>
       )}
     </>
-  )
+  );
 }

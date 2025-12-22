@@ -1,5 +1,5 @@
 // Simulation data for Research flows
-import type { ResearchResponse } from "@/lib/types"
+import type { ResearchResponse } from "@/lib/types";
 
 export const tokenResearchSimulation: ResearchResponse = {
   summary:
@@ -40,7 +40,7 @@ export const tokenResearchSimulation: ResearchResponse = {
       },
     ],
   },
-}
+};
 
 export const contractResearchSimulation: ResearchResponse = {
   summary:
@@ -71,7 +71,7 @@ export const contractResearchSimulation: ResearchResponse = {
       },
     ],
   },
-}
+};
 
 export const researchThinkingSteps = [
   "Querying ChainGPT for token data...",
@@ -79,4 +79,4 @@ export const researchThinkingSteps = [
   "Analyzing holder distribution...",
   "Checking verification status...",
   "Compiling research report...",
-]
+];

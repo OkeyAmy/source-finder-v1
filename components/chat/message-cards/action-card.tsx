@@ -1,18 +1,21 @@
-"use client"
+"use client";
 
-import { AlertTriangle, Check, X, Fuel, Shield } from "lucide-react"
-import { Button } from "@/components/ui/button"
-import type { ActionPreview } from "@/lib/types"
-import { cn } from "@/lib/utils"
+import { AlertTriangle, Check, X, Fuel, Shield } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import type { ActionPreview } from "@/lib/types";
+import { cn } from "@/lib/utils";
 
 interface ActionCardProps {
-  data: ActionPreview
-  onPreview: () => void
-  onExecute: () => void
+  data: ActionPreview;
+  onPreview: () => void;
+  onExecute: () => void;
 }
 
 export function ActionCard({ data, onPreview, onExecute }: ActionCardProps) {
-  const isBlocked = data.isDenied || !data.isAllowed || data.spendCapUsage.amount > data.spendCapUsage.total
+  const isBlocked =
+    data.isDenied ||
+    !data.isAllowed ||
+    data.spendCapUsage.amount > data.spendCapUsage.total;
 
   return (
     <div
@@ -44,22 +47,31 @@ export function ActionCard({ data, onPreview, onExecute }: ActionCardProps) {
             <span
               className={cn(
                 "text-sm font-medium",
-                data.spendCapUsage.amount > data.spendCapUsage.total ? "text-red-600" : "text-gray-900",
+                data.spendCapUsage.amount > data.spendCapUsage.total
+                  ? "text-red-600"
+                  : "text-gray-900",
               )}
             >
-              {data.spendCapUsage.amount} / {data.spendCapUsage.total} {data.spendCapUsage.token}
+              {data.spendCapUsage.amount} / {data.spendCapUsage.total}{" "}
+              {data.spendCapUsage.token}
             </span>
           </div>
           <div className="w-full h-2 bg-gray-200 rounded-full overflow-hidden">
             <div
               className={cn(
                 "h-full rounded-full transition-all",
-                data.spendCapUsage.amount > data.spendCapUsage.total ? "bg-red-500" : "bg-amber-500",
+                data.spendCapUsage.amount > data.spendCapUsage.total
+                  ? "bg-red-500"
+                  : "bg-amber-500",
               )}
-              style={{ width: `${Math.min((data.spendCapUsage.amount / data.spendCapUsage.total) * 100, 100)}%` }}
+              style={{
+                width: `${Math.min((data.spendCapUsage.amount / data.spendCapUsage.total) * 100, 100)}%`,
+              }}
             />
           </div>
-          <p className="text-xs text-gray-500 mt-1">{data.spendCapUsage.remaining} remaining after this action</p>
+          <p className="text-xs text-gray-500 mt-1">
+            {data.spendCapUsage.remaining} remaining after this action
+          </p>
         </div>
 
         {/* Allow/Deny Status */}
@@ -100,10 +112,20 @@ export function ActionCard({ data, onPreview, onExecute }: ActionCardProps) {
                 <AlertTriangle
                   className={cn(
                     "h-4 w-4 flex-shrink-0 mt-0.5",
-                    warning.includes("BLOCKED") ? "text-red-500" : "text-amber-500",
+                    warning.includes("BLOCKED")
+                      ? "text-red-500"
+                      : "text-amber-500",
                   )}
                 />
-                <span className={cn(warning.includes("BLOCKED") ? "text-red-700" : "text-amber-700")}>{warning}</span>
+                <span
+                  className={cn(
+                    warning.includes("BLOCKED")
+                      ? "text-red-700"
+                      : "text-amber-700",
+                  )}
+                >
+                  {warning}
+                </span>
               </div>
             ))}
           </div>
@@ -112,13 +134,19 @@ export function ActionCard({ data, onPreview, onExecute }: ActionCardProps) {
 
       {/* Action Buttons */}
       <div className="flex gap-3 pt-2">
-        <Button variant="outline" className="flex-1 rounded-xl bg-transparent" onClick={onPreview}>
+        <Button
+          variant="outline"
+          className="flex-1 rounded-xl bg-transparent"
+          onClick={onPreview}
+        >
           Preview Details
         </Button>
         <Button
           className={cn(
             "flex-1 rounded-xl",
-            isBlocked ? "bg-gray-300 cursor-not-allowed" : "bg-gray-900 hover:bg-gray-800 text-white",
+            isBlocked
+              ? "bg-gray-300 cursor-not-allowed"
+              : "bg-gray-900 hover:bg-gray-800 text-white",
           )}
           disabled={isBlocked}
           onClick={onExecute}
@@ -127,5 +155,5 @@ export function ActionCard({ data, onPreview, onExecute }: ActionCardProps) {
         </Button>
       </div>
     </div>
-  )
+  );
 }

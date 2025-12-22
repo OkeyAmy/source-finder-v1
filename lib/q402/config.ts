@@ -6,7 +6,9 @@ import type { Address } from "viem";
 import { SupportedNetworks } from "@q402/core";
 
 export interface ServerConfig {
-  network: typeof SupportedNetworks.BSC_TESTNET | typeof SupportedNetworks.BSC_MAINNET;
+  network:
+    | typeof SupportedNetworks.BSC_TESTNET
+    | typeof SupportedNetworks.BSC_MAINNET;
   recipientAddress: Address;
   implementationContract: Address;
   verifyingContract: Address;
@@ -46,7 +48,8 @@ export function loadServerConfig(): ServerConfig {
     implementationContract,
     verifyingContract,
     sponsorPrivateKey,
-    rpcUrl: process.env.RPC_URL || "https://data-seed-prebsc-1-s1.binance.org:8545",
+    rpcUrl:
+      process.env.RPC_URL || "https://data-seed-prebsc-1-s1.binance.org:8545",
     port: parseInt(process.env.PORT || "3000", 10),
   };
 }

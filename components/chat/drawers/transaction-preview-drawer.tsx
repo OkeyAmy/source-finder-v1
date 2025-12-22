@@ -1,30 +1,38 @@
-"use client"
+"use client";
 
-import { X, Shield, Fuel, AlertTriangle, Copy, Check } from "lucide-react"
-import { Button } from "@/components/ui/button"
-import type { ActionPreview } from "@/lib/types"
-import { useState } from "react"
-import { cn } from "@/lib/utils"
+import { X, Shield, Fuel, AlertTriangle, Copy, Check } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import type { ActionPreview } from "@/lib/types";
+import { useState } from "react";
+import { cn } from "@/lib/utils";
 
 interface TransactionPreviewDrawerProps {
-  isOpen: boolean
-  onClose: () => void
-  data: ActionPreview | null
-  onExecute: () => void
+  isOpen: boolean;
+  onClose: () => void;
+  data: ActionPreview | null;
+  onExecute: () => void;
 }
 
-export function TransactionPreviewDrawer({ isOpen, onClose, data, onExecute }: TransactionPreviewDrawerProps) {
-  const [copiedField, setCopiedField] = useState<string | null>(null)
+export function TransactionPreviewDrawer({
+  isOpen,
+  onClose,
+  data,
+  onExecute,
+}: TransactionPreviewDrawerProps) {
+  const [copiedField, setCopiedField] = useState<string | null>(null);
 
-  if (!isOpen || !data) return null
+  if (!isOpen || !data) return null;
 
   const copyToClipboard = (text: string, field: string) => {
-    navigator.clipboard.writeText(text)
-    setCopiedField(field)
-    setTimeout(() => setCopiedField(null), 2000)
-  }
+    navigator.clipboard.writeText(text);
+    setCopiedField(field);
+    setTimeout(() => setCopiedField(null), 2000);
+  };
 
-  const isBlocked = data.isDenied || !data.isAllowed || data.spendCapUsage.amount > data.spendCapUsage.total
+  const isBlocked =
+    data.isDenied ||
+    !data.isAllowed ||
+    data.spendCapUsage.amount > data.spendCapUsage.total;
 
   return (
     <>
@@ -41,7 +49,12 @@ export function TransactionPreviewDrawer({ isOpen, onClose, data, onExecute }: T
         {/* Header */}
         <div className="flex items-center justify-between px-6 pb-4 border-b">
           <h3 className="font-semibold text-gray-900">Transaction Preview</h3>
-          <Button variant="ghost" size="icon" className="h-8 w-8" onClick={onClose}>
+          <Button
+            variant="ghost"
+            size="icon"
+            className="h-8 w-8"
+            onClick={onClose}
+          >
             <X className="h-4 w-4" />
           </Button>
         </div>
@@ -66,12 +79,18 @@ export function TransactionPreviewDrawer({ isOpen, onClose, data, onExecute }: T
             <div className="flex items-center justify-between py-3 border-b">
               <span className="text-sm text-gray-500">From Wallet</span>
               <div className="flex items-center gap-2">
-                <span className="text-sm font-mono text-gray-900">{data.fromWallet}</span>
+                <span className="text-sm font-mono text-gray-900">
+                  {data.fromWallet}
+                </span>
                 <button
                   onClick={() => copyToClipboard(data.fromWallet, "from")}
                   className="text-gray-400 hover:text-gray-600"
                 >
-                  {copiedField === "from" ? <Check className="h-4 w-4 text-green-500" /> : <Copy className="h-4 w-4" />}
+                  {copiedField === "from" ? (
+                    <Check className="h-4 w-4 text-green-500" />
+                  ) : (
+                    <Copy className="h-4 w-4" />
+                  )}
                 </button>
               </div>
             </div>
@@ -80,12 +99,18 @@ export function TransactionPreviewDrawer({ isOpen, onClose, data, onExecute }: T
               <div className="flex items-center justify-between py-3 border-b">
                 <span className="text-sm text-gray-500">To Address</span>
                 <div className="flex items-center gap-2">
-                  <span className="text-sm font-mono text-gray-900">{data.toAddress}</span>
+                  <span className="text-sm font-mono text-gray-900">
+                    {data.toAddress}
+                  </span>
                   <button
                     onClick={() => copyToClipboard(data.toAddress!, "to")}
                     className="text-gray-400 hover:text-gray-600"
                   >
-                    {copiedField === "to" ? <Check className="h-4 w-4 text-green-500" /> : <Copy className="h-4 w-4" />}
+                    {copiedField === "to" ? (
+                      <Check className="h-4 w-4 text-green-500" />
+                    ) : (
+                      <Copy className="h-4 w-4" />
+                    )}
                   </button>
                 </div>
               </div>
@@ -102,9 +127,13 @@ export function TransactionPreviewDrawer({ isOpen, onClose, data, onExecute }: T
             <div className="flex items-center justify-between py-3 border-b">
               <span className="text-sm text-gray-500">Gas Cost</span>
               <span className="flex items-center gap-1 text-sm font-medium text-gray-900">
-                {data.gasSponsored && <Fuel className="h-4 w-4 text-green-500" />}
+                {data.gasSponsored && (
+                  <Fuel className="h-4 w-4 text-green-500" />
+                )}
                 {data.gasEstimate}
-                {data.gasSponsored && <span className="text-xs text-green-600">(Sponsored)</span>}
+                {data.gasSponsored && (
+                  <span className="text-xs text-green-600">(Sponsored)</span>
+                )}
               </span>
             </div>
 
@@ -127,7 +156,12 @@ export function TransactionPreviewDrawer({ isOpen, onClose, data, onExecute }: T
                 {data.riskWarnings.map((warning, index) => (
                   <li
                     key={index}
-                    className={cn("text-sm", warning.includes("BLOCKED") ? "text-red-700" : "text-amber-700")}
+                    className={cn(
+                      "text-sm",
+                      warning.includes("BLOCKED")
+                        ? "text-red-700"
+                        : "text-amber-700",
+                    )}
                   >
                     {warning}
                   </li>
@@ -145,10 +179,16 @@ export function TransactionPreviewDrawer({ isOpen, onClose, data, onExecute }: T
                   onClick={() => copyToClipboard(data.rawData!, "raw")}
                   className="text-gray-400 hover:text-gray-600"
                 >
-                  {copiedField === "raw" ? <Check className="h-4 w-4 text-green-500" /> : <Copy className="h-4 w-4" />}
+                  {copiedField === "raw" ? (
+                    <Check className="h-4 w-4 text-green-500" />
+                  ) : (
+                    <Copy className="h-4 w-4" />
+                  )}
                 </button>
               </div>
-              <p className="text-xs font-mono text-gray-600 break-all">{data.rawData}</p>
+              <p className="text-xs font-mono text-gray-600 break-all">
+                {data.rawData}
+              </p>
             </div>
           )}
 
@@ -166,7 +206,9 @@ export function TransactionPreviewDrawer({ isOpen, onClose, data, onExecute }: T
           <Button
             className={cn(
               "w-full rounded-xl h-12",
-              isBlocked ? "bg-gray-300 cursor-not-allowed" : "bg-gray-900 hover:bg-gray-800 text-white",
+              isBlocked
+                ? "bg-gray-300 cursor-not-allowed"
+                : "bg-gray-900 hover:bg-gray-800 text-white",
             )}
             disabled={isBlocked}
             onClick={onExecute}
@@ -176,5 +218,5 @@ export function TransactionPreviewDrawer({ isOpen, onClose, data, onExecute }: T
         </div>
       </div>
     </>
-  )
+  );
 }

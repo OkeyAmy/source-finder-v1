@@ -1,9 +1,9 @@
-"use client"
+"use client";
 
-import { Loader2 } from "lucide-react"
+import { Loader2 } from "lucide-react";
 
 interface ThinkingBubbleProps {
-  step: string
+  step: string;
 }
 
 export function ThinkingBubble({ step }: ThinkingBubbleProps) {
@@ -12,5 +12,5 @@ export function ThinkingBubble({ step }: ThinkingBubbleProps) {
       <Loader2 className="h-4 w-4 animate-spin text-gray-500" />
       <span className="text-sm text-gray-600">{step}</span>
     </div>
-  )
+  );
 }
